@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sand: #f5f0e8;
+    --ink: #1c1a16;
+    --warm: #e8dfc8;
+    --accent: #c9773a;
+    --muted: #8a7f6e;
+    --white: #fdfcfa;
+    --line: #d9d0bc;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--sand);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+  }
+
+  /* ── LOGIN ─────────────────────── */
+  #login_page {
+    width: 420px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 56px 48px 48px;
+    position: relative;
+  }
+
+  .login-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  #login_page h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 38px;
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 36px;
+  }
+
+  .field-wrap { margin-bottom: 20px; }
+
+  .field-wrap label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+
+  .field-wrap input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px solid var(--line);
+    padding: 10px 0;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .field-wrap input:focus { border-bottom-color: var(--accent); }
+  .field-wrap input::placeholder { color: #c4baa8; }
+
+  .login-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+    margin-bottom: 36px;
+  }
+
+  .check-wrap { display: flex; align-items: center; gap: 8px; }
+  .check-wrap input { width: 14px; height: 14px; accent-color: var(--accent); cursor: pointer; }
+  .check-wrap label { font-size: 13px; color: var(--muted); cursor: pointer; }
+
+  .forgot-link { font-size: 12px; color: var(--accent); cursor: pointer; text-decoration: underline; }
+
+  #msg {
+    font-size: 12px;
+    color: var(--accent);
+    min-height: 16px;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+
+  .btn-login {
+    width: 100%;
+    background: var(--ink);
+    color: var(--white);
+    border: none;
+    padding: 15px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-login:hover { background: #3a3830; }
+
+  .login-deco {
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    background: var(--warm);
+    clip-path: polygon(100% 0, 0 0, 100% 100%);
+  }
+
+  /* ── MAIN ─────────────────────── */
+  #main_page {
+    display: none;
+    width: 820px;
+    min-height: 560px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    flex-direction: column;
+  }
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 32px;
+    border-bottom: 1px solid var(--line);
+    background: var(--white);
+  }
+
+  .top-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+
+  .top-brand span { color: var(--accent); }
+
+  .top-nav { display: flex; gap: 6px; }
+
+  .top-nav button {
+    background: none;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    padding: 7px 14px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: color 0.15s, background 0.15s;
+  }
+
+  .top-nav button:hover { color: var(--ink); background: var(--sand); }
+  .top-nav button.active { color: var(--ink); font-weight: 500; background: var(--warm); }
+
+  .top-actions { display: flex; align-items: center; gap: 12px; }
+
+  .avatar {
+    width: 32px; height: 32px;
+    background: var(--warm);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 500; color: var(--muted);
+  }
+
+  .btn-out {
+    background: none;
+    border: 1px solid var(--line);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+  }
+
+  .btn-out:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* body layout */
+  .main-body { display: flex; flex: 1; }
+
+  .sidebar {
+    width: 220px;
+    border-right: 1px solid var(--line);
+    padding: 28px 0;
+    flex-shrink: 0;
+  }
+
+  .sidebar-section-label {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0 24px;
+    margin-bottom: 8px;
+  }
+
+  .content { flex: 1; padding: 32px 36px; background: var(--sand); }
+
+  .content-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .content-sub { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+
+  /* subject list */
+  .subject-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .subject-row {
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    position: relative;
+  }
+
+  .subject-row:hover { border-color: var(--accent); }
+  .subject-row:hover .row-arrow { color: var(--accent); }
+
+  .subject-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .subject-info { flex: 1; }
+
+  .subject-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+
+  .subject-meta { font-size: 12px; color: var(--muted); }
+
+  .progress-pill {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    background: var(--warm);
+    color: var(--muted);
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  .row-arrow {
+    color: var(--line);
+    font-size: 18px;
+    transition: color 0.15s;
+    font-weight: 300;
+  }
+
+  .sidebar-subject-btn {
+    display: block;
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 9px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.15s;
+    border-left: 2px solid transparent;
+    margin-bottom: 2px;
+  }
+
+  .sidebar-subject-btn:hover { color: var(--ink); }
+  .sidebar-subject-btn.active { color: var(--ink); border-left-color: var(--accent); font-weight: 500; }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login_page">
+  <div class="login-deco"></div>
+  <p class="login-eyebrow">Student Portal</p>
+  <h1>Sign<br>in.</h1>
+  <div class="field-wrap">
+    <label>Username</label>
+    <input type="text" id="username" placeholder="e.g. student01">
+  </div>
+  <div class="field-wrap">
+    <label>Password</label>
+    <input type="password" id="password" placeholder="Your password">
+  </div>
+  <div class="login-row">
+    <div class="check-wrap">
+      <input type="checkbox" id="stay">
+      <label for="stay">Keep me signed in</label>
+    </div>
+    <span class="forgot-link">Forgot password?</span>
+  </div>
+  <div id="msg"></div>
+  <button class="btn-login" onclick="doLogin()">Continue →</button>
+</div>
+
+<!-- MAIN -->
+<div id="main_page">
+  <div class="top-bar">
+    <div class="top-brand">Acad<span>·</span>Portal</div>
+    <div class="top-nav">
+      <button>Dashboard</button>
+      <button class="active">Notebooks</button>
+      <button>Tasks</button>
+      <button>Profile</button>
+    </div>
+    <div class="top-actions">
+      <div class="avatar">S1</div>
+      <button class="btn-out" onclick="doLogout()">Sign out</button>
+    </div>
+  </div>
+
+  <div class="main-body">
+    <div class="sidebar">
+      <p class="sidebar-section-label">Subjects</p>
+      <button class="sidebar-subject-btn active">Filipino</button>
+      <button class="sidebar-subject-btn">English</button>
+      <button class="sidebar-subject-btn">Math</button>
+      <button class="sidebar-subject-btn">Science</button>
+      <button class="sidebar-subject-btn">Social Studies</button>
+      <button class="sidebar-subject-btn">Values Education</button>
+    </div>
+
+    <div class="content">
+      <div class="content-title">Notebooks</div>
+      <div class="content-sub">Grade 9 – Amethyst · S.Y. 2025–2026</div>
+
+      <div class="subject-list">
+        <div class="subject-row">
+          <div class="subject-dot" style="background:#c9773a"></div>
+          <div class="subject-info">
+            <div class="subject-name">Filipino</div>
+            <div class="subject-meta">Ms. Francisco</div>
+          </div>
+          <div class="progress-pill">55%</div>
+          <div class="row-arrow">›</div>
+        </div>
+
+        <div class="subject-row">
+          <div class="subject-dot" style="background:#5a8fc4"></div>
+          <div class="subject-info">
+            <div class="subject-name">English</div>
+            <div class="subject-meta">Ms. Avila</div>
+          </div>
+          <div class="progress-pill">70%</div>
+          <div class="row-arrow">›</div>
+        </div>
+
+        <div class="subject-row">
+          <div class="subject-dot" style="background:#7c6faa"></div>
+          <div class="subject-info">
+            <div class="subject-name">Math</div>
+            <div class="subject-meta">Mr. Verba</div>
+          </div>
+          <div class="progress-pill">40%</div>
+          <div class="row-arrow">›</div>
+        </div>
+
+        <div class="subject-row">
+          <div class="subject-dot" style="background:#5a9e7a"></div>
+          <div class="subject-info">
+            <div class="subject-name">Science</div>
+            <div class="subject-meta">Ms. Mendaro</div>
+          </div>
+          <div class="progress-pill">60%</div>
+          <div class="row-arrow">›</div>
+        </div>
+
+        <div class="subject-row">
+          <div class="subject-dot" style="background:#c46a5a"></div>
+          <div class="subject-info">
+            <div class="subject-name">Social Studies</div>
+            <div class="subject-meta">Mr. Reynoso</div>
+          </div>
+          <div class="progress-pill">50%</div>
+          <div class="row-arrow">›</div>
+        </div>
+
+        <div class="subject-row">
+          <div class="subject-dot" style="background:#b8a03a"></div>
+          <div class="subject-info">
+            <div class="subject-name">Values Education</div>
+            <div class="subject-meta">Mr. Buntile</div>
+          </div>
+          <div class="progress-pill">80%</div>
+          <div class="row-arrow">›</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+var attempts = 0, locked = false;
+
+function doLogin() {
+  if (locked) return;
+  var user = document.getElementById('username').value;
+  var pass = document.getElementById('password').value;
+  var msg = document.getElementById('msg');
+  if (user === 'admin' && pass === 'pass123') {
+    document.getElementById('login_page').style.display = 'none';
+    document.getElementById('main_page').style.display = 'flex';
+    attempts = 0; msg.textContent = '';
+  } else {
+    attempts++;
+    if (attempts >= 3) {
+      locked = true;
+      msg.textContent = 'Too many attempts. Locked for 1 minute.';
+      setTimeout(function() { locked = false; attempts = 0; msg.textContent = ''; }, 60000);
+    } else {
+      msg.textContent = 'Incorrect credentials — attempt ' + attempts + ' of 3.';
+    }
+  }
+}
+
+function doLogout() {
+  document.getElementById('main_page').style.display = 'none';
+  document.getElementById('login_page').style.display = 'block';
+  document.getElementById('username').value = '';
+  document.getElementById('password').value = '';
+  document.getElementById('msg').textContent = '';
+  attempts = 0;
+}
+
+['username','password'].forEach(function(id) {
+  document.getElementById(id).addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doLogin();
+  });
+});
+
+document.querySelectorAll('.sidebar-subject-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.sidebar-subject-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
